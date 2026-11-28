@@ -1,0 +1,3 @@
+<FilesMatch "^(config\.local.*\.php|\.simulate_db_down)$">
+  Require all denied
+</FilesMatch>

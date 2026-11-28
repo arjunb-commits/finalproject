@@ -1,0 +1,4 @@
+api/config.local.php
+api/.simulate_db_down
+*.log
+e4_session_log.txt

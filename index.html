@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Puzzle · Santa's Workshop Puzzle</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<header class="top">
+  <h1>Santa's Workshop Puzzle</h1>
+  <div class="who">
+    <span id="who">Playing as a guest</span>
+    <button id="auth" type="button">Log in</button>
+    <button id="theme" type="button" aria-pressed="false">Switch to day</button>
+  </div>
+  <nav id="nav" aria-label="Main">
+    <button type="button" data-view="play" aria-current="page">Puzzle</button>
+    <button type="button" data-view="story">Story</button>
+    <button type="button" data-view="board">Leaderboard</button>
+    <button type="button" data-view="stats">My statistics</button>
+  </nav>
+</header>
+
+<div id="net" class="banner" role="status" hidden>
+  <span id="net-msg"></span>
+  <button id="net-retry" type="button">Try again now</button>
+</div>
+
+<main id="main">
+  <div id="v-play" class="playgrid">
+    <section aria-labelledby="bh">
+      <h2 id="bh" class="sr" tabindex="-1">Puzzle board</h2>
+      <div id="board" class="board" tabindex="0" role="group"
+           aria-label="Puzzle board. Press an arrow key to slide a tile into the empty space, or tap a highlighted tile."></div>
+    </section>
+    <section class="panel" aria-labelledby="ph">
+      <h2 id="ph" tabindex="-1">Your puzzle</h2>
+      <p id="chapter" class="tag" hidden></p>
+      <div class="row">
+        <label>Board size
+          <select id="size"><option>3</option><option selected>4</option><option>6</option><option>8</option><option>10</option></select>
+        </label>
+        <label>Picture
+          <select id="mode"><option value="snowy_village">Snowy village</option><option value="gingerbread">Gingerbread house</option><option value="northern_lights">Northern lights</option></select>
+        </label>
+      </div>
+      <div class="row">
+        <button id="new" class="primary" type="button">New puzzle</button>
+        <button id="reset" type="button" disabled>Reset puzzle</button>
+      </div>
+      <dl class="stats">
+        <div><dt>Moves</dt><dd id="moves">0</dd></div>
+        <div><dt>Time</dt><dd id="time">0:00</dd></div>
+      </dl>
+      <div class="row">
+        <button id="hint" type="button" disabled>Magic hint</button>
+        <button id="peek" type="button" disabled>Preview</button>
+      </div>
+      <button id="sound" type="button" aria-pressed="false">Start music</button>
+      <p id="status" role="status" aria-live="polite"></p>
+      <p id="alert" role="alert"></p>
+    </section>
+  </div>
+
+  <section id="v-story" class="page" aria-labelledby="sh" hidden>
+    <h2 id="sh" tabindex="-1">Story: the missing toys</h2>
+    <div id="story-body"></div>
+    <div id="story-text" class="storytext" aria-live="polite"></div>
+  </section>
+
+  <section id="v-board" class="page" aria-labelledby="lh" hidden>
+    <h2 id="lh" tabindex="-1">Leaderboard</h2>
+    <form id="lb-form" class="row" aria-label="Choose which leaderboard to show">
+      <label>Board size <select id="lb-size"></select></label>
+      <label>Level <select id="lb-diff" onchange="this.dataset.touched=1"></select></label>
+      <label>Assistance <select id="lb-assist"></select></label>
+    </form>
+    <div id="lb-body" aria-live="polite"></div>
+  </section>
+
+  <section id="v-stats" class="page" aria-labelledby="th" hidden>
+    <h2 id="th" tabindex="-1">My statistics</h2>
+    <div id="stats-body"></div>
+  </section>
+</main>
+
+<div id="fx" aria-hidden="true"></div>
+
+<dialog id="authdlg" aria-labelledby="at">
+  <form id="authform" autocomplete="on">
+    <h2 id="at">Log in to save your results</h2>
+    <label>Username <input id="u" name="username" autocomplete="username" required minlength="3" maxlength="32"></label>
+    <label>Password <input id="p" name="password" type="password" autocomplete="current-password" required minlength="8" maxlength="72"></label>
+    <label>Display name (new accounts) <input id="dn" maxlength="40"></label>
+    <p id="aerr" role="alert"></p>
+    <div class="row"><button type="submit" class="primary">Log in</button><button id="reg" type="button">Create account</button><button id="acancel" type="button">Cancel</button></div>
+  </form>
+</dialog>
+
+<dialog id="result" aria-labelledby="rtitle" aria-describedby="rlines">
+  <h2 id="rtitle"></h2>
+  <ul id="rlines"></ul>
+  <div class="row">
+    <button id="rretry" type="button" class="primary" hidden>Try saving again</button>
+    <button id="rclose" class="primary" type="button">Keep playing</button>
+  </div>
+</dialog>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

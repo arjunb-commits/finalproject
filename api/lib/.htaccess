@@ -1,0 +1,2 @@
+# Apache 2.4: never serve library code directly
+Require all denied
