@@ -1,0 +1,48 @@
+PASS  legal move: tile 6 slides down, blank moves up
+PASS  invalid (diagonal) move rejected, board unchanged
+PASS  move onto the blank rejected, board unchanged
+PASS  out-of-range move rejected, board unchanged
+PASS  row chain slides two tiles
+PASS  solved board detected
+PASS  unsolved board not detected as solved
+PASS  3x3: 15 seeds valid, solvable, reproducible solution path
+PASS  4x4: 15 seeds valid, solvable, reproducible solution path
+PASS  6x6: 15 seeds valid, solvable, reproducible solution path
+PASS  8x8: 15 seeds valid, solvable, reproducible solution path
+PASS  10x10: 15 seeds valid, solvable, reproducible solution path
+PASS  parity check rejects an unsolvable board
+PASS  same seed reproduces the same board
+PASS  two runs: insufficient, stays
+PASS  3 runs avg exactly 0.75 -> promote
+PASS  3 runs just under 0.75 -> hold
+PASS  3 runs avg exactly 0.35 -> demote
+PASS  3 runs just over 0.35 -> hold
+PASS  clamps at level 5
+PASS  clamps at level 1
+PASS  window spanning two levels does not adapt
+PASS  anchor: result depends only on completed rows
+PASS  REGRESSION (expected to expose the bug): buggy version violates one-blank invariant
+PASS  REGRESSION (fixed code): illegal move keeps exactly one blank
+PASS  theme: ratio 0.0000 -> aurora_gold
+PASS  theme: 0.7499 -> aurora_gold
+PASS  theme: exactly 0.7500 -> candy_cane (boundary)
+PASS  theme: 1.2499 -> candy_cane
+PASS  theme: exactly 1.2500 -> frosty_blue (boundary)
+PASS  theme: very slow run -> frosty_blue
+PASS  ratio_bp: 36000 ms of 48000 ms par = 7500
+PASS  gifts: 3x3 any speed -> first_ornament only
+PASS  gifts: 4x4 at exactly par (1.0000) -> + silver_bell (inclusive)
+PASS  gifts: 4x4 just over par -> no silver_bell
+PASS  gifts: 6x6 fast unassisted -> all three
+PASS  gifts: 6x6 fast but assisted -> no golden_star
+PASS  earn: unassisted 3x3 -> 1 hint
+PASS  earn: unassisted 4x4 -> hint + preview
+PASS  earn: assisted 6x6 -> preview only
+PASS  earn: assisted 3x3 -> nothing
+PASS  hint: empty log -> follow first solution move
+PASS  hint: on-track log -> follow next solution move
+PASS  hint: deviation -> undo (blank returns to start cell)
+PASS  hint: fully solved log -> null
+PASS  hint: following every hint solves the board
+
+46 passed, 0 failed

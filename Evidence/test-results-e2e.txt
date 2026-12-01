@@ -1,0 +1,93 @@
+PASS  malformed JSON -> 400 malformed_json
+PASS  form-encoded POST -> 415
+PASS  wrong method -> 405
+PASS  short password -> 422 validation_failed
+PASS  run_start without login -> 401
+PASS  register -> 201
+PASS  duplicate username -> 409 already_exists
+PASS  me returns difficulty 1
+PASS  wrong password -> 401 invalid_credentials
+PASS  invalid board_size 5 -> 422
+PASS  board_size as string is not coerced -> 422
+PASS  completed run 1 accepted (201)
+PASS  run 1: difficulty unchanged (insufficient evidence)
+PASS  completed run 2 accepted (201)
+PASS  run 2: difficulty unchanged (insufficient evidence)
+PASS  completed run 3 accepted (201)
+PASS  PREDICTION: avg perf >= 0.75 on 3 runs -> promoted to difficulty 2
+PASS  skill_history has exactly 3 rows
+PASS  profile difficulty read back from MySQL = 2
+PASS  G1: fast run selects aurora_gold from recorded rule + ratio
+PASS  G1: theme and its input read back via progress.php
+PASS  G2: first qualifying completion awards first_ornament
+PASS  G2: repeat completions award nothing new
+PASS  G2: inventory holds exactly one first_ornament (no duplicate)
+PASS  G2: inventory read back via progress.php
+PASS  G3: 3 unassisted completions earned 3 magic hints (balance read from MySQL)
+PASS  G3: balance read back via progress.php
+PASS  replayed completion -> 409 duplicate_completion
+PASS  duplicate created no second skill_history row
+PASS  duplicate earned nothing (balance still 3, one ornament)
+PASS  4th run abandoned -> 200
+PASS  ANCHOR: abandoned run added NO skill_history row
+PASS  ANCHOR: abandoned run left difficulty at 2
+PASS  completing an abandoned run -> 409 run_abandoned
+PASS  abandoned run earned nothing
+PASS  illegal/unsolving log rejected (422)
+PASS  legal but unsolved log -> 422 not_solved
+PASS  impossible elapsed_ms -> 422 elapsed_implausible
+PASS  rejected completions wrote nothing
+PASS  G3: hint 1 uses the free allowance and points at the first solution move
+PASS  G3: hint 2 uses the free allowance
+PASS  G3: hint 3 uses the free allowance
+PASS  G3: free hints did not touch the balance
+PASS  G3: 4th hint spends one earned hint (source=balance)
+PASS  G3: balance read back from MySQL = 2, ledger has the spend row
+PASS  G3: hint after a wrong move says "undo" and targets the old blank cell
+PASS  G3: balance now 1
+PASS  G3: illegal move_log in a hint request -> 422 and nothing consumed
+PASS  G3: unknown power-up type -> 422
+PASS  G3: preview 1 uses the free allowance
+PASS  G3: preview 2 uses the free allowance
+PASS  G3: 3rd preview (no free left, balance 0) -> 409 powerup_exhausted
+PASS  G3: exhaustion changed nothing (preview balance 0, previews_used 2)
+PASS  assisted run completes (201), server counted hints=5 previews=2
+PASS  assisted completion earns no hint and no 3x3 preview
+PASS  assisted flag stored in MySQL
+PASS  power-up on a completed run -> 409 run_not_active
+PASS  G3 reset: new run -> free allowance is back (source=free)
+PASS  G3 reset: earned balance persisted across runs (still 1)
+PASS  G4: new player has only segment 1 unlocked, resume point = segment 1
+PASS  G4: locked segments do not leak their text
+PASS  G4: premature read of segment 3 -> 403 segment_locked
+PASS  G4: premature story run (segment 3) -> 403 segment_locked
+PASS  G4: premature access left progress and sessions unchanged
+PASS  G4: wrong board size for the segment -> 422 story_size_mismatch
+PASS  G4: story run starts on the segment's required size
+PASS  G4: completing the story puzzle unlocks segment 2
+PASS  G4: unlock persisted in MySQL (2 segments unlocked)
+PASS  G4 resume: a fresh read says continue at segment 2 on a 4x4 board
+PASS  G4: segment 2 text is now readable
+PASS  G4: segment 3 is still locked
+PASS  G4: replayed story completion -> 409 and no extra unlock
+PASS  leaderboard missing filters -> 422
+PASS  leaderboard returns the 3 diff-1 runs, ranked
+PASS  assisted runs rank in their own board (difficulty 2, assisted)
+PASS  analytics: groups carry sample size and are split by size/difficulty/assisted
+PASS  analytics: abandoned runs are counted separately, never in the groups
+PASS  preferences without login -> 401
+PASS  preferences default row -> auto / snowy_village / 4 / audio off
+PASS  preferences save -> 200 and echoes stored values
+PASS  preferences really stored in user_preferences
+PASS  preferences: invalid size -> 422 and nothing changed
+PASS  preferences: invalid theme_mode -> 422
+PASS  preferences: audio_enabled must be a real boolean -> 422
+PASS  preferences: unknown field -> 422 (not silently dropped)
+PASS  preferences: empty update -> 422
+PASS  preferences: partial update keeps the other fields
+FAIL  preferences: wrong method -> 405  [403]
+PASS  simulated outage -> 503 database_unavailable
+PASS  outage: run_start reports failure, nothing saved
+PASS  recovery after outage -> 200
+
+90 passed, 1 failed

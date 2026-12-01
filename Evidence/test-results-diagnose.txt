@@ -1,0 +1,13 @@
+PHP 8.5.13
+Connected. Server version: 10.3.39-MariaDB
+Database: <username>
+
+Tables and columns match schema.sql.
+Seed rows in difficulty_levels: 5
+Seed rows in theme_rules: 3
+Seed rows in gifts: 3
+Seed rows in story_segments: 4
+
+Rehearsing run_start (rolled back at the end)...
+OK: every run_start step worked.
+Rolled back. Nothing was saved.
